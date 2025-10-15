@@ -1,0 +1,82 @@
+{% extends 'user/layout.html' %}
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Registro</h1>
+    <p class="subtitle">Creá tu cuenta con tu correo institucional</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">Usuario:</label>
+            {{ form.username }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.email.id_for_label }}">Correo electrónico:</label>
+            {{ form.email }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.password1.id_for_label }}">Contraseña:</label>
+            {{ form.password1 }}
+        </div>
+        
+        <div class="form-group">
+            <label for="{{ form.password2.id_for_label }}">Confirmar contraseña:</label>
+            {{ form.password2 }}
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Registrarme</button>
+    </form>
+    
+    <p class="link-text">¿Ya tenés cuenta? <a href="{% url 'login' %}">Iniciá sesión</a></p>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Seleccionamos los inputs de contraseña
+    const password1 = document.getElementById("{{ form.password1.id_for_label }}");
+    const password2 = document.getElementById("{{ form.password2.id_for_label }}");
+
+    // Función para crear el botón 👁️
+    function addToggleButton(input) {
+        if (!input) return;
+        const wrapper = document.createElement("div");
+        wrapper.style.position = "relative";
+
+        // Insertar el input dentro del nuevo contenedor
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        // Crear botón
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = "👁️";
+        btn.style.position = "absolute";
+        btn.style.right = "10px";
+        btn.style.top = "50%";
+        btn.style.transform = "translateY(-50%)";
+        btn.style.background = "none";
+        btn.style.border = "none";
+        btn.style.cursor = "pointer";
+        btn.style.fontSize = "18px";
+
+        wrapper.appendChild(btn);
+
+        // Evento mostrar/ocultar
+        btn.addEventListener("click", function() {
+            const type = input.getAttribute("type") === "password" ? "text" : "password";
+            input.setAttribute("type", type);
+            this.textContent = type === "password" ? "👁️" : "🙈";
+        });
+    }
+
+    addToggleButton(password1);
+    addToggleButton(password2);
+});
+</script>
+
+{% endblock %}

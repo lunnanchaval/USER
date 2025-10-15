@@ -1,0 +1,11 @@
+{% extends 'user/layout.html' %}
+
+{% block title %}Registro Exitoso{% endblock %}
+
+{% block content %}
+<div class="success-container">
+    <h1>¡Registro Exitoso!</h1>
+    <p class="success-message">Ya te registraste, podés ir a votar.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Ir al home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'user/layout.html' %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Iniciar Sesión</h1>
+    <p class="subtitle">Ingresá a tu cuenta</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">Usuario:</label>
+            {{ form.username }}
+        </div>
+        
+        <div class="form-group">
+    <label for="{{ form.password.id_for_label }}">Contraseña:</label>
+    <div style="position: relative;">
+        {{ form.password }}
+        <button type="button" id="togglePassword" 
+                style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+                       background: none; border: none; cursor: pointer;">
+            👁️
+        </button>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("{{ form.password.id_for_label }}");
+
+        togglePassword.addEventListener("click", function() {
+            const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+            passwordInput.setAttribute("type", type);
+            // opcional: cambiar el emoji
+            this.textContent = type === "password" ? "👁️" : "🙈";
+        });
+    });
+</script>
+
+        
+        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+    </form>
+    
+    <p class="link-text">¿No tenés cuenta? <a href="{% url 'register' %}">Registrate</a></p>
+</div>
+{% endblock %}

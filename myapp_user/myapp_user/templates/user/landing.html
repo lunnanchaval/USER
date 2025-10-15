@@ -1,0 +1,14 @@
+{% extends 'user/layout.html' %}
+
+{% block title %}Bienvenido{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+    <h1>Sistema de Votación</h1>
+    <p class="subtitle">Escuela PROA</p>
+    <div class="button-group">
+        <a href="{% url 'login' %}" class="btn btn-primary">Iniciar Sesión</a>
+        <a href="{% url 'register' %}" class="btn btn-secondary">Registrarse</a>
+    </div>
+</div>
+{% endblock %}
